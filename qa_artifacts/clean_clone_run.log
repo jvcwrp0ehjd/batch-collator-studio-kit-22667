@@ -1,0 +1,131 @@
+Clean clone reproduction of the public repository
+Commands: git clone https://github.com/jvcwrp0ehjd/batch-collator-studio-kit-22667 then sh qa_artifacts/verify_all.sh inside the clone
+Clone HEAD at run time: 947772595732c65110ea2c4362ffec4ed91b5a35
+Environment: Python 3.12 standard library only, no Docker, no network during verification
+== verifier: nop, reference, alt_impl, negative controls, spdx, trial ==
+label=nop path=verifier/negative_controls/nop_baseline.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=True
+  exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=254.907 oracle_median_ms=271.224 speedup=1.064 peak_memory_mib=4.922
+  impl_samples_ms=[252.362, 253.547, 261.193, 261.54, 254.907]
+  oracle_samples_ms=[278.996, 288.313, 271.224, 270.728, 267.406]
+RESULT nop FAIL
+label=reference path=solution/reference/collator.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=True
+  exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=74.484 oracle_median_ms=271.224 speedup=3.641 peak_memory_mib=11.108
+  impl_samples_ms=[66.458, 74.484, 67.094, 85.768, 74.543]
+  oracle_samples_ms=[278.996, 288.313, 271.224, 270.728, 267.406]
+RESULT reference PASS
+label=alt_impl path=solution/alt_impl/collator.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=True
+  exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=53.472 oracle_median_ms=271.224 speedup=5.072 peak_memory_mib=2.522
+  impl_samples_ms=[50.274, 49.685, 67.793, 53.472, 60.174]
+  oracle_samples_ms=[278.996, 288.313, 271.224, 270.728, 267.406]
+RESULT alt_impl PASS
+label=truncation path=verifier/negative_controls/truncation.py
+  scale 64 exact=False golden=False checksum=0536ce775329f3a3
+  scale 256 exact=False golden=False checksum=551e060168e8c0a6
+  scale 640 exact=False golden=False checksum=82805305ab398cc0
+  fresh batch same size exact=False
+  exact=False edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=62.008 oracle_median_ms=271.224 speedup=4.374 peak_memory_mib=10.660
+  impl_samples_ms=[62.008, 64.225, 61.031, 66.963, 59.349]
+  oracle_samples_ms=[278.996, 288.313, 271.224, 270.728, 267.406]
+RESULT truncation FAIL
+label=stale_cache path=verifier/negative_controls/stale_cache.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=False
+  exact=False edge_cases=False mismatch_raises=False deterministic=True inputs_untouched=True
+  impl_median_ms=0.000 oracle_median_ms=271.224 speedup=821892.400 peak_memory_mib=0.000
+  impl_samples_ms=[0.002, 0.0, 0.0, 0.0, 0.0]
+  oracle_samples_ms=[278.996, 288.313, 271.224, 270.728, 267.406]
+RESULT stale_cache FAIL
+label=rounded_aggregation path=verifier/negative_controls/rounded_aggregation.py
+  scale 64 exact=False golden=False checksum=f2d0336c5ad9cc78
+  scale 256 exact=False golden=False checksum=39ef485cef024b98
+  scale 640 exact=False golden=False checksum=f1a16b059424842a
+  fresh batch same size exact=False
+  exact=False edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=69.808 oracle_median_ms=271.224 speedup=3.885 peak_memory_mib=11.108
+  impl_samples_ms=[68.528, 68.104, 69.808, 70.992, 70.263]
+  oracle_samples_ms=[278.996, 288.313, 271.224, 270.728, 267.406]
+RESULT rounded_aggregation FAIL
+label=padding_only path=verifier/negative_controls/padding_only.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=True
+  exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=245.157 oracle_median_ms=271.224 speedup=1.106 peak_memory_mib=4.804
+  impl_samples_ms=[245.157, 253.25, 263.786, 238.359, 243.724]
+  oracle_samples_ms=[278.996, 288.313, 271.224, 270.728, 267.406]
+RESULT padding_only FAIL
+spdx imports=['ast', 'collator', 'copy', 'data_gen', 'hashlib', 'importlib', 'inspect', 'json', 'operator', 'os', 'pathlib', 'random', 'statistics', 'subprocess', 'sys', 'time', 'tracemalloc', 'unittest', 'verify'] copyleft_dependencies=0
+trial_record_present=True
+EXPECT nop fails OK
+EXPECT reference passes OK
+EXPECT alt_impl passes OK
+EXPECT negative truncation rejected OK
+EXPECT negative stale_cache rejected OK
+EXPECT negative rounded_aggregation rejected OK
+EXPECT negative padding_only rejected OK
+EXPECT spdx scan clean OK
+EXPECT trial record present OK
+VERIFY_ALL PASS
+== rubric engine on reference ==
+CQ1 code_quality PASS
+CQ2 code_quality PASS
+CQ3 code_quality PASS
+CQ4 code_quality PASS
+TQ1 test_quality PASS
+TQ2 test_quality PASS
+TQ3 test_quality PASS
+TQ4 test_quality PASS
+CS1 change_scope PASS
+CS2 change_scope PASS
+CS3 change_scope PASS
+CS4 change_scope PASS
+ST1 code_style PASS
+ST2 code_style PASS
+ST3 code_style PASS
+ST4 code_style PASS
+speedup=3.915 impl_median_ms=63.293 oracle_median_ms=247.821 peak_memory_mib=11.108
+blocking_triggered=[]
+RUBRIC 16/16 PASS
+== behaviour tests on reference ==
+test_custom_pad_id (test_collator.CollatorBehaviourTest.test_custom_pad_id) ... ok
+test_duplicate_features_accumulate_in_order (test_collator.CollatorBehaviourTest.test_duplicate_features_accumulate_in_order) ... ok
+test_empty_batch (test_collator.CollatorBehaviourTest.test_empty_batch) ... ok
+test_empty_sequence_inside_batch (test_collator.CollatorBehaviourTest.test_empty_sequence_inside_batch) ... ok
+test_empty_sparse_row_is_zero_vector (test_collator.CollatorBehaviourTest.test_empty_sparse_row_is_zero_vector) ... ok
+test_inputs_are_not_mutated (test_collator.CollatorBehaviourTest.test_inputs_are_not_mutated) ... ok
+test_length_mismatch_raises (test_collator.CollatorBehaviourTest.test_length_mismatch_raises) ... ok
+test_padding_and_mask (test_collator.CollatorBehaviourTest.test_padding_and_mask) ... ok
+test_repeated_calls_are_equal (test_collator.CollatorBehaviourTest.test_repeated_calls_are_equal) ... ok
+test_row_order_is_preserved (test_collator.CollatorBehaviourTest.test_row_order_is_preserved) ... ok
+test_seeded_small_scale_matches_golden_checksum (test_collator.CollatorBehaviourTest.test_seeded_small_scale_matches_golden_checksum) ... ok
+test_weighted_aggregation (test_collator.CollatorBehaviourTest.test_weighted_aggregation) ... ok
+test_zero_and_negative_weights (test_collator.CollatorBehaviourTest.test_zero_and_negative_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.235s
+
+OK
+== checksum manifest ==
+checksums OK: 42 files
+VERIFY_ALL_SH PASS
+exit_code=0
+wall_time_seconds=40.112

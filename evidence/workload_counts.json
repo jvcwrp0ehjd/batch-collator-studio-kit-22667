@@ -1,0 +1,29 @@
+{
+  "256": {
+    "aggregation_work_ratio": 3.879,
+    "baseline_multiply_adds": 1966080,
+    "distinct_feature_weight_pairs": 1274,
+    "distinct_row_multiply_adds": 506880,
+    "distinct_sparse_rows": 66,
+    "examples": 256,
+    "total_feature_pairs": 10240
+  },
+  "64": {
+    "aggregation_work_ratio": 1.882,
+    "baseline_multiply_adds": 491520,
+    "distinct_feature_weight_pairs": 932,
+    "distinct_row_multiply_adds": 261120,
+    "distinct_sparse_rows": 34,
+    "examples": 64,
+    "total_feature_pairs": 2560
+  },
+  "640": {
+    "aggregation_work_ratio": 6.337,
+    "baseline_multiply_adds": 4915200,
+    "distinct_feature_weight_pairs": 1424,
+    "distinct_row_multiply_adds": 775680,
+    "distinct_sparse_rows": 101,
+    "examples": 640,
+    "total_feature_pairs": 25600
+  }
+}
