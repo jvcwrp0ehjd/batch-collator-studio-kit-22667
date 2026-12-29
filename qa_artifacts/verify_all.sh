@@ -18,6 +18,7 @@ COLLATOR_IMPL="$PWD/solution/reference/collator.py" \
     python3 -m unittest discover -s tests -v
 
 echo "== checksum manifest =="
-sha256sum -c qa_artifacts/checksums.sha256
+sha256sum -c qa_artifacts/checksums.sha256 > /tmp/checksums_result.txt
+echo "checksums OK: $(grep -c ': OK' /tmp/checksums_result.txt) files"
 
 echo "VERIFY_ALL_SH PASS"

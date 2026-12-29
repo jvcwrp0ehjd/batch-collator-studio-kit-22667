@@ -4,7 +4,7 @@
   "exact": true,
   "impl_median_ms": 48.662,
   "implementation": "trial/trial_impl.py",
-  "model": "Muse Spark (worker model, isolated attempt from instruction and profiling note)",
+  "model": "Muse Spark 1.3 from the Meta Muse model family (worker model, isolated attempt from instruction and profiling note)",
   "oracle_median_ms": 261.461,
   "output": "trial/trial_output.txt",
   "peak_memory_mib": 2.638,

@@ -37,7 +37,7 @@
       "criterion": "at least one strong model trial with output and score",
       "id": "AC3",
       "status": "pass",
-      "trial_model": "Muse Spark (worker model, isolated attempt from instruction and profiling note)",
+      "trial_model": "Muse Spark 1.3 from the Meta Muse model family (worker model, isolated attempt from instruction and profiling note)",
       "trial_rubric_score": 16,
       "trial_speedup": 5.373
     },
@@ -69,7 +69,7 @@
       "result": "FAIL as expected",
       "speedup": 1.004
     },
-    "docker": "docker binary unavailable in the authoring sandbox, so no local image build was run; the Dockerfile copies the repository onto the pinned python:3.12.7-slim-bookworm base and installs nothing, and docker-compose.yml runs qa_artifacts/verify_all.sh with no network",
+    "docker": "container is an optional route, not the primary reproduction path: the primary path needs only Python 3.12 standard library (sh qa_artifacts/verify_all.sh, captured in qa_artifacts/verify_all_run.log). The Dockerfile copies the repository onto the pinned python:3.12.7-slim-bookworm base and installs nothing, and docker-compose.yml runs the same script with no network. No local image build was executed in the authoring sandbox because no docker binary is present there.",
     "negative_controls": [
       {
         "exact": false,

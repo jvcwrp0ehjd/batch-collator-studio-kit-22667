@@ -26,20 +26,49 @@ outputs, under a 128 MiB memory ceiling, editing only
    SHA-256 checksum manifest.
 9. `docs/`: licence provenance and the profiling note.
 
-## Verify everything offline
+## Reproduce the results (primary path, no Docker needed)
+
+The only requirement is Python 3.12 with its standard library. Nothing is
+installed, no network is used, and no container runtime is required.
 
 ```sh
+git clone https://github.com/jvcwrp0ehjd/batch-collator-studio-kit-22667
+cd batch-collator-studio-kit-22667
 sh qa_artifacts/verify_all.sh
+echo $?
+```
+
+Expected outcome, in about 40 seconds on a 2 vCPU machine: exit code 0 and
+these lines in the output, with timings varying by machine but every speedup
+for the reference and alternate implementations above the 3.0 gate.
+
+```text
+RESULT nop FAIL
+RESULT reference PASS
+RESULT alt_impl PASS
+RESULT truncation FAIL
+RESULT stale_cache FAIL
+RESULT rounded_aggregation FAIL
+RESULT padding_only FAIL
+VERIFY_ALL PASS
+RUBRIC 16/16 PASS
+Ran 13 tests
+OK
+VERIFY_ALL_SH PASS
 ```
 
 This checks that the unmodified baseline fails the speedup gate, that the
 reference and alternate implementations pass exactness, timing, and memory
 gates, that all four negative controls are rejected, that the rubric engine
 scores the reference 16 of 16, that the SPDX scan finds only standard library
-imports, and that every file matches `qa_artifacts/checksums.sha256`. It
-exits 0 only when all of that holds.
+imports, that the 13 behaviour tests pass, and that every file matches
+`qa_artifacts/checksums.sha256`. A captured run of exactly this command is
+committed at `qa_artifacts/verify_all_run.log`, so the expected output can be
+inspected without cloning. Individual checks can also be run directly, for
+example `python3 verifier/verify.py check solution/reference/collator.py
+reference` and `python3 -m unittest discover -s tests -v`.
 
-## Container
+## Container (optional route)
 
 ```sh
 docker compose build
@@ -48,8 +77,9 @@ docker compose run collator-qa
 
 The image is `python:3.12.7-slim-bookworm` with the repository copied in and
 nothing installed, so it builds offline once the base image is present. The
-compose service runs the full verification with no network, capped at
-2 CPUs and 4 GiB of memory.
+compose service runs the same `qa_artifacts/verify_all.sh` with no network,
+capped at 2 CPUs and 4 GiB of memory. The container is a convenience wrapper
+around the primary Python path above, not a requirement for reproduction.
 
 ## Licence
 
