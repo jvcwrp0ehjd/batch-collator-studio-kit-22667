@@ -1,0 +1,14 @@
+Trial model: Muse Spark (the worker model that authored this package, run as an isolated attempt from instruction.md and docs/profiling_note.md without reading solution/)
+Trial implementation: trial/trial_impl.py
+Command: python3 verifier/verify.py check trial/trial_impl.py trial
+label=trial path=trial/trial_impl.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=True
+  exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=48.662 oracle_median_ms=261.461 speedup=5.373 peak_memory_mib=2.638
+  impl_samples_ms=[48.708, 46.759, 48.662, 49.066, 48.482]
+  oracle_samples_ms=[259.859, 264.402, 264.303, 258.987, 261.461]
+RESULT trial PASS
+trial_exit=0

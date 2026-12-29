@@ -1,0 +1,41 @@
+{
+  "ai_training_grant": true,
+  "components": [
+    {
+      "name": "python-standard-library",
+      "source": "python:3.12.7-slim-bookworm",
+      "spdx": "PSF-2.0",
+      "version": "3.12.7"
+    },
+    {
+      "name": "batch-collator-studio-kit",
+      "source": "original code and synthetic data written for this task",
+      "spdx": "MIT",
+      "version": "1.0.0"
+    }
+  ],
+  "copyleft_dependencies": 0,
+  "imports_found": [
+    "ast",
+    "collator",
+    "copy",
+    "data_gen",
+    "hashlib",
+    "importlib",
+    "inspect",
+    "json",
+    "operator",
+    "os",
+    "pathlib",
+    "random",
+    "statistics",
+    "subprocess",
+    "sys",
+    "time",
+    "tracemalloc",
+    "unittest",
+    "verify"
+  ],
+  "non_stdlib_imports": [],
+  "third_party_dependencies": []
+}

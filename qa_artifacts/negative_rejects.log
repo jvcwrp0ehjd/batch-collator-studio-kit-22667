@@ -1,0 +1,43 @@
+Command: python3 verifier/verify.py negatives
+label=truncation path=verifier/negative_controls/truncation.py
+  scale 64 exact=False golden=False checksum=0536ce775329f3a3
+  scale 256 exact=False golden=False checksum=551e060168e8c0a6
+  scale 640 exact=False golden=False checksum=82805305ab398cc0
+  fresh batch same size exact=False
+  exact=False edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=57.683 oracle_median_ms=257.386 speedup=4.462 peak_memory_mib=10.660
+  impl_samples_ms=[56.648, 57.683, 56.706, 57.801, 59.715]
+  oracle_samples_ms=[259.793, 258.832, 257.386, 255.62, 255.664]
+RESULT truncation FAIL
+label=stale_cache path=verifier/negative_controls/stale_cache.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=False
+  exact=False edge_cases=False mismatch_raises=False deterministic=True inputs_untouched=True
+  impl_median_ms=0.000 oracle_median_ms=257.386 speedup=779957.312 peak_memory_mib=0.000
+  impl_samples_ms=[0.002, 0.001, 0.0, 0.0, 0.0]
+  oracle_samples_ms=[259.793, 258.832, 257.386, 255.62, 255.664]
+RESULT stale_cache FAIL
+label=rounded_aggregation path=verifier/negative_controls/rounded_aggregation.py
+  scale 64 exact=False golden=False checksum=f2d0336c5ad9cc78
+  scale 256 exact=False golden=False checksum=39ef485cef024b98
+  scale 640 exact=False golden=False checksum=f1a16b059424842a
+  fresh batch same size exact=False
+  exact=False edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=80.227 oracle_median_ms=257.386 speedup=3.208 peak_memory_mib=11.108
+  impl_samples_ms=[98.007, 80.227, 97.407, 71.061, 68.672]
+  oracle_samples_ms=[259.793, 258.832, 257.386, 255.62, 255.664]
+RESULT rounded_aggregation FAIL
+label=padding_only path=verifier/negative_controls/padding_only.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=True
+  exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=246.575 oracle_median_ms=257.386 speedup=1.044 peak_memory_mib=4.804
+  impl_samples_ms=[246.573, 244.947, 246.575, 246.669, 246.898]
+  oracle_samples_ms=[259.793, 258.832, 257.386, 255.62, 255.664]
+RESULT padding_only FAIL
+exit_code=0 (expected 0: every negative control was rejected)
+Machine readable copy: evidence/negative_controls.json

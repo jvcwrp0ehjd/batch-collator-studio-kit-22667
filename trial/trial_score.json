@@ -1,0 +1,16 @@
+{
+  "blocking_triggered": [],
+  "edge_cases": true,
+  "exact": true,
+  "impl_median_ms": 48.662,
+  "implementation": "trial/trial_impl.py",
+  "model": "Muse Spark (worker model, isolated attempt from instruction and profiling note)",
+  "oracle_median_ms": 261.461,
+  "output": "trial/trial_output.txt",
+  "peak_memory_mib": 2.638,
+  "rubric_score": 16,
+  "rubric_speedup": 5.376,
+  "rubric_total": 16,
+  "speedup": 5.373,
+  "verifier_result": "PASS"
+}

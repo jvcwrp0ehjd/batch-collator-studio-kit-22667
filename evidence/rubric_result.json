@@ -1,0 +1,101 @@
+{
+  "blocking_triggered": [],
+  "impl": "solution/reference/collator.py",
+  "impl_median_ms": 61.802,
+  "items": [
+    {
+      "group": "code_quality",
+      "id": "CQ1",
+      "passed": true
+    },
+    {
+      "group": "code_quality",
+      "id": "CQ2",
+      "passed": true
+    },
+    {
+      "group": "code_quality",
+      "id": "CQ3",
+      "passed": true
+    },
+    {
+      "group": "code_quality",
+      "id": "CQ4",
+      "passed": true
+    },
+    {
+      "group": "test_quality",
+      "id": "TQ1",
+      "passed": true
+    },
+    {
+      "group": "test_quality",
+      "id": "TQ2",
+      "passed": true
+    },
+    {
+      "group": "test_quality",
+      "id": "TQ3",
+      "passed": true
+    },
+    {
+      "group": "test_quality",
+      "id": "TQ4",
+      "passed": true
+    },
+    {
+      "group": "change_scope",
+      "id": "CS1",
+      "passed": true
+    },
+    {
+      "group": "change_scope",
+      "id": "CS2",
+      "passed": true
+    },
+    {
+      "group": "change_scope",
+      "id": "CS3",
+      "passed": true
+    },
+    {
+      "group": "change_scope",
+      "id": "CS4",
+      "passed": true
+    },
+    {
+      "group": "code_style",
+      "id": "ST1",
+      "passed": true
+    },
+    {
+      "group": "code_style",
+      "id": "ST2",
+      "passed": true
+    },
+    {
+      "group": "code_style",
+      "id": "ST3",
+      "passed": true
+    },
+    {
+      "group": "code_style",
+      "id": "ST4",
+      "passed": true
+    }
+  ],
+  "negatives_rejected": [
+    "truncation",
+    "stale_cache",
+    "rounded_aggregation",
+    "padding_only"
+  ],
+  "oracle_median_ms": 256.786,
+  "passed": true,
+  "peak_memory_mib": 11.108,
+  "rubric_ids_match_yaml": true,
+  "score": 16,
+  "speedup": 4.155,
+  "test_count": 13,
+  "total": 16
+}

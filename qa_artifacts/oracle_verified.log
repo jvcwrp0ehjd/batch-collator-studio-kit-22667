@@ -1,0 +1,12 @@
+Command: python3 verifier/verify.py check solution/reference/collator.py reference
+label=reference path=solution/reference/collator.py
+  scale 64 exact=True golden=True checksum=ef603b122afe38c6
+  scale 256 exact=True golden=True checksum=1805850ca844268d
+  scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
+  fresh batch same size exact=True
+  exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
+  impl_median_ms=61.175 oracle_median_ms=249.905 speedup=4.085 peak_memory_mib=11.108
+  impl_samples_ms=[61.175, 76.023, 72.029, 58.967, 57.728]
+  oracle_samples_ms=[249.415, 253.671, 249.579, 250.798, 249.905]
+RESULT reference PASS
+exit_code=0 (expected 0)
