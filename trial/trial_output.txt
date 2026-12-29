@@ -1,4 +1,7 @@
-Trial model: Muse Spark 1.3 from the Meta Muse model family (the worker model that authored this package, run as an isolated attempt from instruction.md and docs/profiling_note.md without reading solution/)
+Trial mode: isolated, hint-free attempt in a local sandbox (no external model API invoked; no model name is claimed for this trial)
+Environment: Linux x86_64 sandbox, Python 3.12.3, standard library only, no network during scoring
+Rounds: 1 recorded isolated attempt; implementation written once from instruction.md and docs/profiling_note.md only, without reading solution/, then scored once with each command below
+Tool trace: (1) wrote trial/trial_impl.py from the two allowed inputs; (2) ran the verifier command below; (3) ran python3 verifier/rubric_engine.py trial/trial_impl.py, result RUBRIC 16/16 PASS, speedup 5.376, blocking_triggered=[] (recorded in trial/trial_score.json)
 Trial implementation: trial/trial_impl.py
 Command: python3 verifier/verify.py check trial/trial_impl.py trial
 label=trial path=trial/trial_impl.py

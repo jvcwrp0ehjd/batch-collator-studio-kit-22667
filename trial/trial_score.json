@@ -1,16 +1,30 @@
 {
+  "allowed_inputs": [
+    "instruction.md",
+    "docs/profiling_note.md"
+  ],
   "blocking_triggered": [],
   "edge_cases": true,
+  "environment": "Linux x86_64 sandbox, Python 3.12.3, standard library only, no network during scoring",
   "exact": true,
+  "excluded_inputs": [
+    "solution/"
+  ],
   "impl_median_ms": 48.662,
   "implementation": "trial/trial_impl.py",
-  "model": "Muse Spark 1.3 from the Meta Muse model family (worker model, isolated attempt from instruction and profiling note)",
   "oracle_median_ms": 261.461,
   "output": "trial/trial_output.txt",
   "peak_memory_mib": 2.638,
+  "rounds": 1,
   "rubric_score": 16,
   "rubric_speedup": 5.376,
   "rubric_total": 16,
   "speedup": 5.373,
+  "tool_trace": [
+    "wrote trial/trial_impl.py from instruction.md and docs/profiling_note.md only",
+    "python3 verifier/verify.py check trial/trial_impl.py trial -> RESULT trial PASS, speedup 5.373, peak_memory_mib 2.638",
+    "python3 verifier/rubric_engine.py trial/trial_impl.py -> RUBRIC 16/16 PASS, speedup 5.376, blocking_triggered=[]"
+  ],
+  "trial_mode": "isolated hint-free sandbox attempt; no external model API invoked and no model name claimed",
   "verifier_result": "PASS"
 }

@@ -1,0 +1,12 @@
+Command: python3 verifier/check_container.py
+PASS base image pinned to python:3.12.7-slim-bookworm
+PASS no package installation in Dockerfile
+PASS repository copied into image
+PASS default command target exists
+PASS compose builds from local Dockerfile
+PASS compose command target exists
+PASS compose disables network
+PASS compose caps cpus at 2 and memory at 4g
+PASS requirements.lock installs nothing
+CONTAINER_STATIC_CHECK PASS
+exit_code=0

@@ -1,6 +1,6 @@
 Command: sh qa_artifacts/verify_all.sh
-Environment: Python 3.12 standard library only, no Docker, no network, nothing installed
-Note: this captured log is the one file excluded from qa_artifacts/checksums.sha256, since capturing the run rewrites it
+Environment: Linux x86_64 sandbox, Python 3.12.3 standard library only, no network, nothing installed
+Seed: 22667 (workspace/data_gen.py SEED); scales 64/256/640 examples; timing = median of 5 runs at 640 examples, candidate and oracle in the same process
 == verifier: nop, reference, alt_impl, negative controls, spdx, trial ==
 label=nop path=verifier/negative_controls/nop_baseline.py
   scale 64 exact=True golden=True checksum=ef603b122afe38c6
@@ -8,9 +8,9 @@ label=nop path=verifier/negative_controls/nop_baseline.py
   scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
   fresh batch same size exact=True
   exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
-  impl_median_ms=262.993 oracle_median_ms=265.351 speedup=1.009 peak_memory_mib=4.922
-  impl_samples_ms=[261.699, 262.993, 266.956, 266.858, 260.973]
-  oracle_samples_ms=[265.351, 262.466, 268.788, 262.65, 265.431]
+  impl_median_ms=265.333 oracle_median_ms=262.449 speedup=0.989 peak_memory_mib=4.922
+  impl_samples_ms=[266.728, 266.36, 265.333, 263.115, 262.739]
+  oracle_samples_ms=[262.449, 261.776, 260.331, 262.923, 266.213]
 RESULT nop FAIL
 label=reference path=solution/reference/collator.py
   scale 64 exact=True golden=True checksum=ef603b122afe38c6
@@ -18,9 +18,9 @@ label=reference path=solution/reference/collator.py
   scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
   fresh batch same size exact=True
   exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
-  impl_median_ms=64.402 oracle_median_ms=265.351 speedup=4.120 peak_memory_mib=11.108
-  impl_samples_ms=[62.879, 64.503, 63.363, 66.349, 64.402]
-  oracle_samples_ms=[265.351, 262.466, 268.788, 262.65, 265.431]
+  impl_median_ms=60.724 oracle_median_ms=262.449 speedup=4.322 peak_memory_mib=11.108
+  impl_samples_ms=[59.19, 61.065, 60.724, 62.401, 58.87]
+  oracle_samples_ms=[262.449, 261.776, 260.331, 262.923, 266.213]
 RESULT reference PASS
 label=alt_impl path=solution/alt_impl/collator.py
   scale 64 exact=True golden=True checksum=ef603b122afe38c6
@@ -28,9 +28,9 @@ label=alt_impl path=solution/alt_impl/collator.py
   scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
   fresh batch same size exact=True
   exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
-  impl_median_ms=49.732 oracle_median_ms=265.351 speedup=5.336 peak_memory_mib=2.522
-  impl_samples_ms=[49.732, 52.899, 68.383, 47.778, 47.357]
-  oracle_samples_ms=[265.351, 262.466, 268.788, 262.65, 265.431]
+  impl_median_ms=48.485 oracle_median_ms=262.449 speedup=5.413 peak_memory_mib=2.522
+  impl_samples_ms=[48.485, 48.192, 63.965, 48.331, 48.702]
+  oracle_samples_ms=[262.449, 261.776, 260.331, 262.923, 266.213]
 RESULT alt_impl PASS
 label=truncation path=verifier/negative_controls/truncation.py
   scale 64 exact=False golden=False checksum=0536ce775329f3a3
@@ -38,9 +38,9 @@ label=truncation path=verifier/negative_controls/truncation.py
   scale 640 exact=False golden=False checksum=82805305ab398cc0
   fresh batch same size exact=False
   exact=False edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
-  impl_median_ms=62.999 oracle_median_ms=265.351 speedup=4.212 peak_memory_mib=10.660
-  impl_samples_ms=[62.542, 62.999, 61.472, 64.397, 69.507]
-  oracle_samples_ms=[265.351, 262.466, 268.788, 262.65, 265.431]
+  impl_median_ms=62.077 oracle_median_ms=262.449 speedup=4.228 peak_memory_mib=10.660
+  impl_samples_ms=[61.567, 62.19, 61.609, 62.077, 62.688]
+  oracle_samples_ms=[262.449, 261.776, 260.331, 262.923, 266.213]
 RESULT truncation FAIL
 label=stale_cache path=verifier/negative_controls/stale_cache.py
   scale 64 exact=True golden=True checksum=ef603b122afe38c6
@@ -48,9 +48,9 @@ label=stale_cache path=verifier/negative_controls/stale_cache.py
   scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
   fresh batch same size exact=False
   exact=False edge_cases=False mismatch_raises=False deterministic=True inputs_untouched=True
-  impl_median_ms=0.000 oracle_median_ms=265.351 speedup=715231.349 peak_memory_mib=0.000
+  impl_median_ms=0.000 oracle_median_ms=262.449 speedup=846609.745 peak_memory_mib=0.000
   impl_samples_ms=[0.002, 0.0, 0.0, 0.0, 0.0]
-  oracle_samples_ms=[265.351, 262.466, 268.788, 262.65, 265.431]
+  oracle_samples_ms=[262.449, 261.776, 260.331, 262.923, 266.213]
 RESULT stale_cache FAIL
 label=rounded_aggregation path=verifier/negative_controls/rounded_aggregation.py
   scale 64 exact=False golden=False checksum=f2d0336c5ad9cc78
@@ -58,9 +58,9 @@ label=rounded_aggregation path=verifier/negative_controls/rounded_aggregation.py
   scale 640 exact=False golden=False checksum=f1a16b059424842a
   fresh batch same size exact=False
   exact=False edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
-  impl_median_ms=75.366 oracle_median_ms=265.351 speedup=3.521 peak_memory_mib=11.108
-  impl_samples_ms=[72.162, 80.632, 78.97, 75.366, 71.96]
-  oracle_samples_ms=[265.351, 262.466, 268.788, 262.65, 265.431]
+  impl_median_ms=71.715 oracle_median_ms=262.449 speedup=3.660 peak_memory_mib=11.108
+  impl_samples_ms=[69.301, 71.715, 71.42, 82.345, 99.653]
+  oracle_samples_ms=[262.449, 261.776, 260.331, 262.923, 266.213]
 RESULT rounded_aggregation FAIL
 label=padding_only path=verifier/negative_controls/padding_only.py
   scale 64 exact=True golden=True checksum=ef603b122afe38c6
@@ -68,9 +68,9 @@ label=padding_only path=verifier/negative_controls/padding_only.py
   scale 640 exact=True golden=True checksum=0d8e036edd2a9ee9
   fresh batch same size exact=True
   exact=True edge_cases=True mismatch_raises=True deterministic=True inputs_untouched=True
-  impl_median_ms=261.879 oracle_median_ms=265.351 speedup=1.013 peak_memory_mib=4.804
-  impl_samples_ms=[247.472, 251.725, 272.953, 286.745, 261.879]
-  oracle_samples_ms=[265.351, 262.466, 268.788, 262.65, 265.431]
+  impl_median_ms=249.475 oracle_median_ms=262.449 speedup=1.052 peak_memory_mib=4.804
+  impl_samples_ms=[249.475, 256.208, 268.733, 243.724, 244.507]
+  oracle_samples_ms=[262.449, 261.776, 260.331, 262.923, 266.213]
 RESULT padding_only FAIL
 spdx imports=['ast', 'collator', 'copy', 'data_gen', 'hashlib', 'importlib', 'inspect', 'json', 'operator', 'os', 'pathlib', 'random', 'statistics', 'subprocess', 'sys', 'time', 'tracemalloc', 'unittest', 'verify'] copyleft_dependencies=0
 trial_record_present=True
@@ -101,7 +101,7 @@ ST1 code_style PASS
 ST2 code_style PASS
 ST3 code_style PASS
 ST4 code_style PASS
-speedup=4.083 impl_median_ms=63.975 oracle_median_ms=261.182 peak_memory_mib=11.108
+speedup=4.217 impl_median_ms=60.798 oracle_median_ms=256.354 peak_memory_mib=11.108
 blocking_triggered=[]
 RUBRIC 16/16 PASS
 == behaviour tests on reference ==
@@ -120,10 +120,9 @@ test_weighted_aggregation (test_collator.CollatorBehaviourTest.test_weighted_agg
 test_zero_and_negative_weights (test_collator.CollatorBehaviourTest.test_zero_and_negative_weights) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.252s
+Ran 13 tests in 0.243s
 
 OK
 == checksum manifest ==
-checksums OK: 41 files
-VERIFY_ALL_SH PASS
-exit_code=0
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit_code=1
