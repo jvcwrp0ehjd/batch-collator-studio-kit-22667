@@ -1,0 +1,45 @@
+rubric:
+  version: 1.0.0
+  total_items: 16
+  pass_rule: all 16 items pass and no blocking criterion triggers
+  groups:
+    - group: code_quality
+      items:
+        - id: CQ1
+          check: exact outputs at the 64, 256, and 640 example scales against the oracle and the golden checksums
+        - id: CQ2
+          check: edge cases match the oracle, including empty batch, empty sequence, empty sparse row, duplicate features, and custom pad id
+        - id: CQ3
+          check: median speedup at the large scale is at least 3.0 times the oracle median in the same process
+        - id: CQ4
+          check: peak traced memory at the large scale stays under 128 MiB and inputs are not mutated
+    - group: test_quality
+      items:
+        - id: TQ1
+          check: the behaviour test suite in tests passes against the candidate implementation
+        - id: TQ2
+          check: at least eight behaviour tests exist and assert on outputs only, not on implementation internals
+        - id: TQ3
+          check: all four negative controls are rejected by the verifier
+        - id: TQ4
+          check: golden checksums are present for all three scales and match the oracle output
+    - group: change_scope
+      items:
+        - id: CS1
+          check: the reference patch touches only workspace/collator.py
+        - id: CS2
+          check: the candidate imports only standard library modules
+        - id: CS3
+          check: the candidate performs no network, file, or environment access
+        - id: CS4
+          check: the public API name and signature are preserved
+    - group: code_style
+      items:
+        - id: ST1
+          check: the candidate module and function carry docstrings
+        - id: ST2
+          check: no source line in the candidate exceeds 100 characters
+        - id: ST3
+          check: the candidate contains no TODO, FIXME, or placeholder markers
+        - id: ST4
+          check: repeated calls on the same batch return equal results

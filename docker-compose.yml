@@ -1,0 +1,8 @@
+services:
+  collator-qa:
+    build: .
+    image: batch-collator-studio-kit:local
+    command: ["sh", "qa_artifacts/verify_all.sh"]
+    cpus: 2.0
+    mem_limit: 4g
+    network_mode: none

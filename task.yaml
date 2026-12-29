@@ -1,0 +1,42 @@
+name: batch-collator-studio-kit
+version: 1.0.0
+category: performance-optimization
+domain: machine-learning-framework
+difficulty: expert
+format: harbor
+description: Optimise a training batch collator that pads variable length sequences, builds attention masks, and aggregates sparse embedding rows, for at least a threefold speedup with bit exact outputs.
+entrypoints:
+  instruction: instruction.md
+  workspace: workspace/collator.py
+  verifier: verifier/verify.py
+  rubric_engine: verifier/rubric_engine.py
+  verify_all: qa_artifacts/verify_all.sh
+  reference_solution: solution/solve.sh
+allowed_files:
+  - workspace/collator.py
+environment:
+  base_image: python:3.12.7-slim-bookworm
+  dependencies: standard-library-only
+  network: disabled
+  cpus: 2
+  memory_gb: 4
+benchmark:
+  seed: 22667
+  scales: [64, 256, 640]
+  vocabulary: 4096
+  embedding_dim: 192
+  features_per_example: 40
+  hot_feature_pool: 192
+  prototype_sparse_rows: 32
+  timing_runs: 5
+  timing_statistic: median
+gates:
+  min_speedup: 3.0
+  max_peak_memory_mib: 128
+  exactness: bit-exact
+  golden_checksums: workspace/golden.json
+timeouts:
+  candidate_seconds: 1800
+  verifier_seconds: 300
+license: MIT
+provenance: docs/LICENSE_PROVENANCE.md

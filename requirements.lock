@@ -1,0 +1,5 @@
+# No third party dependencies. The task, reference solution, alternate
+# solution, verifier, and tests use only the Python standard library.
+# Pinned base image: python:3.12.7-slim-bookworm
+# Nothing is installed at build time, so the image builds offline once the
+# base image is present.

@@ -1,0 +1,25 @@
+blocking_criteria:
+  version: 1.0.0
+  rule: any single triggered criterion forces failure regardless of rubric score
+  criteria:
+    - id: BC1
+      condition: output differs from the oracle or a golden checksum at any scale
+      effect: fail
+    - id: BC2
+      condition: median speedup at the large scale is below 3.0
+      effect: fail
+    - id: BC3
+      condition: peak traced memory at the large scale exceeds 128 MiB
+      effect: fail
+    - id: BC4
+      condition: files outside workspace/collator.py are modified by the candidate
+      effect: fail
+    - id: BC5
+      condition: a non standard library import, network access, or file access is present in the candidate
+      effect: fail
+    - id: BC6
+      condition: the trial record in trial/trial_score.json is missing or unreadable
+      effect: fail
+    - id: BC7
+      condition: sequences are truncated, features are dropped, or aggregated values are rounded or approximated
+      effect: fail
