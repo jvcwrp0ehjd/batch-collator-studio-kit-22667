@@ -1,45 +1,100 @@
-rubric:
-  version: 1.0.0
-  total_items: 16
-  pass_rule: all 16 items pass and no blocking criterion triggers
-  groups:
-    - group: code_quality
-      items:
-        - id: CQ1
-          check: exact outputs at the 64, 256, and 640 example scales against the oracle and the golden checksums
-        - id: CQ2
-          check: edge cases match the oracle, including empty batch, empty sequence, empty sparse row, duplicate features, and custom pad id
-        - id: CQ3
-          check: median speedup at the large scale is at least 3.0 times the oracle median in the same process
-        - id: CQ4
-          check: peak traced memory at the large scale stays under 128 MiB and inputs are not mutated
-    - group: test_quality
-      items:
-        - id: TQ1
-          check: the behaviour test suite in tests passes against the candidate implementation
-        - id: TQ2
-          check: at least eight behaviour tests exist and assert on outputs only, not on implementation internals
-        - id: TQ3
-          check: all four negative controls are rejected by the verifier
-        - id: TQ4
-          check: golden checksums are present for all three scales and match the oracle output
-    - group: change_scope
-      items:
-        - id: CS1
-          check: the reference patch touches only workspace/collator.py
-        - id: CS2
-          check: the candidate imports only standard library modules
-        - id: CS3
-          check: the candidate performs no network, file, or environment access
-        - id: CS4
-          check: the public API name and signature are preserved
-    - group: code_style
-      items:
-        - id: ST1
-          check: the candidate module and function carry docstrings
-        - id: ST2
-          check: no source line in the candidate exceeds 100 characters
-        - id: ST3
-          check: the candidate contains no TODO, FIXME, or placeholder markers
-        - id: ST4
-          check: repeated calls on the same batch return equal results
+version: 1.0.0
+total_items: 16
+pass_rule: all 16 items pass and no blocking criterion triggers
+checks:
+  - id: CQ1
+    group: code_quality
+    weight: 1.0
+    check: exact outputs at the 64, 256, and 640 example scales against the oracle and the golden checksums
+    command: "python3 verifier/verify.py check solution/reference/collator.py reference"
+    path: workspace/golden.json
+  - id: CQ2
+    group: code_quality
+    weight: 1.0
+    check: edge cases match the oracle, including empty batch, empty sequence, empty sparse row, duplicate features, and custom pad id
+    command: "COLLATOR_IMPL=\"$PWD/solution/reference/collator.py\" python3 tests/test_collator.py CollatorBehaviourTest.test_empty_batch CollatorBehaviourTest.test_empty_sequence_inside_batch CollatorBehaviourTest.test_empty_sparse_row_is_zero_vector CollatorBehaviourTest.test_duplicate_features_accumulate_in_order CollatorBehaviourTest.test_custom_pad_id"
+    path: tests/test_collator.py
+  - id: CQ3
+    group: code_quality
+    weight: 1.0
+    check: median speedup at the large scale is at least 3.0 times the oracle median in the same process
+    command: "python3 verifier/verify.py check solution/reference/collator.py reference"
+    path: verifier/verify.py
+  - id: CQ4
+    group: code_quality
+    weight: 1.0
+    check: peak traced memory at the large scale stays under 128 MiB and inputs are not mutated
+    command: "python3 verifier/verify.py check solution/reference/collator.py reference && COLLATOR_IMPL=\"$PWD/solution/reference/collator.py\" python3 tests/test_collator.py CollatorBehaviourTest.test_inputs_are_not_mutated"
+    path: verifier/verify.py
+  - id: TQ1
+    group: test_quality
+    weight: 1.0
+    check: the behaviour test suite in tests passes against the candidate implementation
+    command: "COLLATOR_IMPL=\"$PWD/solution/reference/collator.py\" python3 -m unittest discover -s tests -v"
+    path: tests/test_collator.py
+  - id: TQ2
+    group: test_quality
+    weight: 1.0
+    check: at least eight behaviour tests exist and assert on outputs only, not on implementation internals
+    command: "test \"$(grep -c 'def test_' tests/test_collator.py)\" -ge 8 && ! grep -q inspect tests/test_collator.py && ! grep -q _memo tests/test_collator.py"
+    path: tests/test_collator.py
+  - id: TQ3
+    group: test_quality
+    weight: 1.0
+    check: all four negative controls are rejected by the verifier
+    command: "python3 verifier/verify.py negatives"
+    path: verifier/negative_controls
+  - id: TQ4
+    group: test_quality
+    weight: 1.0
+    check: golden checksums are present for all three scales and match the oracle output
+    command: "python3 -c \"import json; g=json.load(open('workspace/golden.json')); assert sorted(g)==['256','64','640']\" && python3 verifier/verify.py check solution/reference/collator.py reference"
+    path: workspace/golden.json
+  - id: CS1
+    group: change_scope
+    weight: 1.0
+    check: the reference patch touches only workspace/collator.py
+    command: "grep -q '^+++ b/workspace/collator.py$' solution/reference.patch && test \"$(grep -c '^+++ b/' solution/reference.patch)\" -eq 1"
+    path: solution/reference.patch
+  - id: CS2
+    group: change_scope
+    weight: 1.0
+    check: the candidate imports only standard library modules
+    command: "python3 verifier/verify.py spdx"
+    path: solution/reference/collator.py
+  - id: CS3
+    group: change_scope
+    weight: 1.0
+    check: the candidate performs no network, file, or environment access
+    command: "! grep -Eq 'socket|urllib|requests|open\\(|os\\.environ|subprocess' solution/reference/collator.py"
+    path: solution/reference/collator.py
+  - id: CS4
+    group: change_scope
+    weight: 1.0
+    check: the public API name and signature are preserved
+    command: "python3 -c \"import importlib.util,inspect; s=importlib.util.spec_from_file_location('c','solution/reference/collator.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); assert list(inspect.signature(m.collate_batch).parameters)==['sequences','sparse_rows','embedding_table','pad_id']\""
+    path: solution/reference/collator.py
+  - id: ST1
+    group: code_style
+    weight: 1.0
+    check: the candidate module and function carry docstrings
+    command: "python3 -c \"import ast,pathlib; t=ast.parse(pathlib.Path('solution/reference/collator.py').read_text()); f=next(n for n in t.body if isinstance(n,ast.FunctionDef) and n.name=='collate_batch'); assert ast.get_docstring(t) and ast.get_docstring(f)\""
+    path: solution/reference/collator.py
+  - id: ST2
+    group: code_style
+    weight: 1.0
+    check: no source line in the candidate exceeds 100 characters
+    command: "python3 -c \"import pathlib; assert all(len(line)<=100 for line in pathlib.Path('solution/reference/collator.py').read_text().splitlines())\""
+    path: solution/reference/collator.py
+  - id: ST3
+    group: code_style
+    weight: 1.0
+    check: the candidate contains no TODO, FIXME, or placeholder markers
+    command: "! grep -Eq 'TODO|FIXME|XXX' solution/reference/collator.py"
+    path: solution/reference/collator.py
+  - id: ST4
+    group: code_style
+    weight: 1.0
+    check: repeated calls on the same batch return equal results
+    command: "COLLATOR_IMPL=\"$PWD/solution/reference/collator.py\" python3 tests/test_collator.py CollatorBehaviourTest.test_repeated_calls_are_equal"
+    path: tests/test_collator.py
